@@ -415,10 +415,28 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
-document.getElementById('rsvpForm').addEventListener('submit', e => {
-    e.preventDefault();
-    document.getElementById('rsvpMsg').style.display = 'block';
-});
+    document.getElementById('rsvpForm').addEventListener('submit', e => {
+        e.preventDefault();
+
+        const guest = document.getElementById('guest').value.trim();
+        const reply = document.getElementById('reply').value;
+        const guests = document.getElementById('guests').value;
+        const message = document.getElementById('message').value.trim();
+
+        const text = `Barat RSVP - Saba Saleem & Aqeel Shafiq
+Name: ${guest}
+Reply: ${reply}
+Number of guests: ${guests}
+Blessings: ${message || 'None'}`;
+
+        const url = 'https://wa.me/923054645605?text=' + encodeURIComponent(text);
+
+        window.open(url, '_blank');
+
+        const status = document.getElementById('rsvpMsg');
+        status.textContent = 'Your WhatsApp message is ready. Please press Send in WhatsApp to share your response.';
+        status.style.display = 'block';
+    });
 
 // ===== NEW: golden fairy lights, falling rose petals, sparkles, scroll reveal =====
 (function () {
